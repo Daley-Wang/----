@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>强调文字配色方向</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 48px;
+      color: #eeeae1;
+      background:
+        radial-gradient(circle at 76% 12%, rgba(180, 139, 83, .13), transparent 30%),
+        linear-gradient(145deg, #141817, #070908 68%);
+      font-family: "Segoe UI", "PingFang SC", sans-serif;
+    }
+    header { max-width: 1500px; margin: 0 auto 34px; }
+    .eyebrow { color: #a79f91; font-size: 11px; letter-spacing: .22em; }
+    h1 { margin: 14px 0 8px; font-size: clamp(34px, 4vw, 62px); font-weight: 400; }
+    header p { color: #9d9b94; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 1500px; margin: auto; }
+    .card {
+      position: relative;
+      min-height: 560px;
+      padding: 28px;
+      overflow: hidden;
+      border: 1px solid rgba(238, 230, 214, .14);
+      background: rgba(9, 12, 11, .82);
+      cursor: pointer;
+      transition: transform .2s, border-color .2s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .35;
+      background:
+        linear-gradient(160deg, transparent 45%, color-mix(in srgb, var(--accent) 18%, transparent)),
+        repeating-linear-gradient(90deg, transparent 0 89px, rgba(255,255,255,.025) 90px);
+    }
+    .content { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; }
+    .letter { color: var(--accent); font-size: 12px; letter-spacing: .2em; }
+    .sample-kicker { margin-top: 84px; color: var(--accent); font-size: 11px; letter-spacing: .16em; }
+    h2 { margin: 18px 0; font-size: 37px; font-weight: 400; line-height: 1.13; }
+    h2 em { display: block; color: var(--accent); font-style: normal; }
+    .copy { color: var(--muted); line-height: 1.8; }
+    .chips { display: flex; gap: 8px; margin-top: 30px; }
+    .chips span { padding: 8px 10px; border: 1px solid rgba(255,255,255,.13); font-size: 11px; }
+    .palette { display: flex; gap: 8px; align-items: center; margin-top: auto; padding-top: 50px; color: #8c8c86; font-size: 11px; }
+    .swatch { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 28px color-mix(in srgb, var(--accent) 25%, transparent); }
+    .a { --accent: #d4a96a; --muted: #aaa49a; }
+    .b { --accent: #c7baa5; --muted: #aaa9a4; }
+    .c { --accent: #aebdca; --muted: #9ea6aa; }
+    .recommended {
+      position: absolute; top: 24px; right: 24px; padding: 7px 9px;
+      color: #14110d; background: #d4a96a; font-size: 10px; letter-spacing: .12em;
+    }
+    @media (max-width: 900px) { body { padding: 24px; } .grid { grid-template-columns: 1fr; } .card { min-height: 470px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">ACCENT COLOR / VISUAL DIRECTIONS</div>
+    <h1>哪一种强调色，更像你的主题？</h1>
+    <p>以下只替换目前的绿色文字、光点和按钮强调色，不改变版式与背景。</p>
+  </header>
+  <main class="grid">
+    <article class="card a" data-choice="A" onclick="selectCard(this)">
+      <span class="recommended">推荐</span>
+      <div class="content">
+        <div class="letter">A / WARM AMBER</div>
+        <div class="sample-kicker">AVAILABLE FOR OPPORTUNITIES</div>
+        <h2>把复杂技术，<em>变成清晰价值。</em></h2>
+        <p class="copy">暖金来自夕阳照在岩壁上的颜色。与山脉背景最协调，克制但有温度，也更符合求职网站的可信感。</p>
+        <div class="chips"><span>项目管理</span><span>技术表达</span><span>商业实践</span></div>
+        <div class="palette"><i class="swatch"></i>#D4A96A · 暖金</div>
+      </div>
+    </article>
+    <article class="card b" data-choice="B" onclick="selectCard(this)">
+      <div class="content">
+        <div class="letter">B / SANDSTONE</div>
+        <div class="sample-kicker">AVAILABLE FOR OPPORTUNITIES</div>
+        <h2>把复杂技术，<em>变成清晰价值。</em></h2>
+        <p class="copy">沙岩米灰最安静高级，几乎不会抢背景。整体更像杂志与建筑作品集，但强调信息的辨识度略弱。</p>
+        <div class="chips"><span>项目管理</span><span>技术表达</span><span>商业实践</span></div>
+        <div class="palette"><i class="swatch"></i>#C7BAA5 · 沙岩</div>
+      </div>
+    </article>
+    <article class="card c" data-choice="C" onclick="selectCard(this)">
+      <div class="content">
+        <div class="letter">C / FROSTED SILVER</div>
+        <div class="sample-kicker">AVAILABLE FOR OPPORTUNITIES</div>
+        <h2>把复杂技术，<em>变成清晰价值。</em></h2>
+        <p class="copy">冷银具有精密设备和芯片材料的气质，科技感更强，但会让画面温度降低，与夕阳岩层的关系稍弱。</p>
+        <div class="chips"><span>项目管理</span><span>技术表达</span><span>商业实践</span></div>
+        <div class="palette"><i class="swatch"></i>#AEB DCA · 冷银</div>
+      </div>
+    </article>
+  </main>
+  <script>
+    function selectCard(card) {
+      document.querySelectorAll('.card').forEach(item => item.style.outline = '');
+      card.style.outline = `2px solid ${getComputedStyle(card).getPropertyValue('--accent')}`;
+      document.title = `已选择 ${card.dataset.choice}`;
+    }
+  </script>
+</body>
+</html>
