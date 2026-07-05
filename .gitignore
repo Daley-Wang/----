@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+_tmp_node_modules/
+
+# Build output
+dist/
+
+# Local tooling and caches
+.vite/
+.wrangler/
+coverage/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+*.local
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
